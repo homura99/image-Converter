@@ -14,6 +14,22 @@
 - BMP（24bit非圧縮）エンコード（内蔵）
 - JSZip 3.10.1（ZIPダウンロード、CDN経由）
 
+## 対応拡張子
+
+| 変換前（入力） | 変換後（出力） |
+| --- | --- |
+| PNG（`.png`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| JPEG（`.jpg` / `.jpeg` / `.jfif`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| WebP（`.webp`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| GIF（`.gif`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| BMP（`.bmp`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| AVIF（`.avif`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| HEIC / HEIF（`.heic` / `.heif`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| ICO（`.ico`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+| TIFF（`.tif` / `.tiff`） | `.png` / `.jpg` / `.webp` / `.bmp` / `.ico` |
+
+入力画像の読み込み可否はブラウザの対応状況に依存します。GIFは先頭フレームのみ変換されます。HEIC/HEIFはPNGにデコードしてから変換します。
+
 ## プライバシー
 画像本体はブラウザ内で処理し、変換サービスへアップロードしません。ZIP機能とHEIC/HEIFデコードのためにJSZipとheic2anyをCDNから読み込みます。完全オフラインで使いたい場合は、両ライブラリをローカルに保存し、scriptタグをそれぞれのファイルに変更してください。
 
