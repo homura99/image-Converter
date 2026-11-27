@@ -33,9 +33,8 @@
       const isHeic = /\.(heic|heif)$/i.test(item.file.name) || /image\/hei[cf]/i.test(item.file.type);
       let source = item.file;
       if (isHeic) {
-        if (!window.heic2any) throw new Error('HEIC/HEIFデコーダーを読み込めません。インターネット接続を確認してください。');
-        source = await window.heic2any({blob:item.file, toType:'image/png'});
-        if (Array.isArray(source)) source = source[0];
+        if (!window.HeicTo) throw new Error('HEIC/HEIFデコーダーを読み込めません。インターネット接続を確認してください。');
+        source = await window.HeicTo({blob:item.file, type:'image/png'});
         if (!(source instanceof Blob)) throw new Error('HEIC/HEIF画像をデコードできませんでした。');
       }
       const url = URL.createObjectURL(source);
